@@ -3,30 +3,14 @@ package domain;
 import java.util.*;
 
 public class Clinic {
-    private static LinkedList<String> doctorList = new LinkedList<>();
-    private static LinkedList<String> radiologList = new LinkedList<>();
+    private final WaitingList waitingList;
 
     public Clinic(WaitingList waitingList) {
-
+        this.waitingList = waitingList;
     };
 
-//    public boolean exists() {
-//
-//        return true;
-//    }
-
     public void triagePatient(String name, int gravity, VisibleSymptom visibleSymptom) {
-        if (gravity > 5) {
-            doctorList.addFirst(name);
-            if (whichList(visibleSymptom).equals("radiolog")) {
-                radiologList.addFirst(name);
-            }
-        } else {
-            doctorList.add(name);
-            if (whichList(visibleSymptom).equals("radiolog")) {
-                radiologList.add(name);
-            }
-        }
+        waitingList.triage(name, gravity, visibleSymptom);
     }
 
     public String whichList(VisibleSymptom visibleSymptom) {
@@ -46,5 +30,9 @@ public class Clinic {
                 break;
         }
         return list;
+    }
+
+    public String getNextPatient() {
+        return waitingList.getNextPatient();
     }
 }
